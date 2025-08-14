@@ -1,0 +1,323 @@
+html {
+  font-size: 1rem;
+}
+
+@media (orientation: portrait), (max-width: 48rem) {
+  .header {
+    flex-direction: column;
+    height: auto;
+    z-index: 100;
+    padding: 0.375rem 0.75rem;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+  }
+
+  .header h2 {
+    font-size: 0.8125rem;
+  }
+
+  .button-reset {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    padding: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 0.0625rem solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .map-container {
+    position: fixed;
+    top: 3.125rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  #map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .legend,
+  .poi-legend,
+  .layer-toggle {
+    display: none;
+  }
+
+  .legend .title,
+  .poi-legend .title {
+    font-size: small;
+  }
+
+  .legend .item,
+  .poi-legend .item {
+    font-size: small;
+  }
+
+  .legend i,
+  .poi-legend .poi-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-right: 0.375rem;
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: 3.75rem;
+    left: 0.625rem;
+    right: 0.625rem;
+    z-index: 1400;
+    background: rgba(255, 255, 255, 1.0);
+    border-radius: 0.375rem;
+    padding: 0.625rem;
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    display: none;
+  }
+
+  .mobile-menu-panel.show {
+    display: block;
+    animation: slideFadeIn 0.3s ease forwards;
+  }
+
+  @keyframes slideFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-0.625rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mobile-menu-panel .layer-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    top: 9.8rem;
+    left: 3rem;
+  }
+
+  .mobile-menu-panel .layer-toggle sl-switch::part(base) {
+    background-color: white;
+    padding: 0.375rem;
+    border-radius: 0.5rem;
+    border: 0.0625rem solid #ccc;
+    font-size: 0.875rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+    position: absolute;
+    top: 13.5rem;
+    left: 0.3rem;
+    height: 2.8rem;
+    width: 2.8rem;
+    z-index: 99;
+    background: white;
+    border: 0.0625rem solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+  }
+
+  .mobile-info,
+  .mobile-search {
+    display: block;
+  }
+
+  .mobile-info.hide,
+  .mobile-search.hide {
+    display: none;
+  }
+
+  .mobile-search sl-icon-button::part(base) {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    border: 0.0625rem solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+
+  .dropdown-container {
+    left: 0.5rem;
+    top: 3.75rem;
+    width: 75%;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transform-origin: top left;
+    transition: all 0.3s ease;
+  }
+
+  .dropdown-container.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+
+  .metadata-box {
+    width: 90%;
+    left: 5%;
+    bottom: 1.25rem;
+    font-size: 0.75rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transform-origin: bottom left;
+    transition: all 0.3s ease;
+  }
+
+  .metadata-box.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+
+  .transparency-slider {
+    bottom: 3rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.8rem;
+    left: 50%;
+    z-index: 99;
+  }
+
+  .leaflet-touch .leaflet-bar a {
+    width: 1.8rem;
+    height: 1.8rem;
+    line-height: 1.5rem;
+  }
+
+  .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar {
+    border: 0.125rem solid rgba(0, 0, 0, 0.03);
+    background-clip: padding-box;
+  }
+
+  .info-toggle {
+    position: fixed;
+    height: 2.625rem;
+    width: 2.625rem;
+    top: 6.875rem;
+    left: 0.3rem;
+    z-index: 10;
+  }
+
+  .info-toggle::part(base) {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    border: 0.0625rem solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+  }
+
+
+  .leaflet-control-locate {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    padding: 0;
+    position: fixed;
+    top: 9.5rem;
+    left: 0.2rem;
+    z-index: 100;
+  }
+
+  .leaflet-control-locate a {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 0.0625rem solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0.09375rem 0.25rem rgba(0, 0, 0, 0.008) !important;
+    padding: 0.5rem !important;
+  }
+
+  .leaflet-control-locate .leaflet-control-locate-location-arrow {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  #info-dialog::part(panel) {
+    --width: 95vw;
+    max-height: 95vh;
+    overflow: hidden;
+    padding: 0.4375rem;
+    box-sizing: border-box;
+    position: fixed !important;
+    z-index: 9999 !important;
+  }
+
+  #info-dialog::part(overlay) {
+    z-index: 9999 !important;
+  }
+
+  .dialog-content {
+    font-size: 0.85rem;
+    line-height: 1.2;
+    overflow-y: auto;
+    max-height: 70vh;
+    padding-right: 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .mobile-layer-buttons {
+    position: fixed;
+    top: 13.5rem;
+    left: 0.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    z-index: 10;
+  }
+
+  .mobile-layer-buttons sl-icon-button::part(base) {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    border: 0.0625rem solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.2);
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+}

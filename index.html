@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Flood Risk Map Shana Namibia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.locatecontrol/dist/L.Control.Locate.min.css" />
+<script src="https://unpkg.com/leaflet.locatecontrol/dist/L.Control.Locate.min.js"></script>
+<script src="https://unpkg.com/leaflet.vectorgrid@latest/dist/Leaflet.VectorGrid.bundled.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
+
+
+<link rel="stylesheet" href="assets/css/custom.css" />
+<link rel="stylesheet" href="assets/css/custom_tablet.css" />
+<link rel="stylesheet" href="assets/css/custom_mobile.css" />
+<script defer src="assets/js/map_js.js"></script>
+</head>
+<body>
+
+<div class="spinner-container" id="loadingSpinner">
+  <div class="spinner"></div>
+</div>
+
+<div class="layer-toggle">
+  <sl-switch id="toggle-basemap">Switch Basemap</sl-switch>
+  <sl-switch id="toggle-poi">Show POIs</sl-switch>
+</div>
+
+<div class="mobile-search">
+  <sl-icon-button name="search" label="Open search" class="search-toggle"></sl-icon-button>
+</div>
+
+<div class="mobile-layer-buttons">
+  <sl-icon-button name="map" label="Toggle Basemap" class="mobile-basemap-toggle"></sl-icon-button>
+  <sl-icon-button name="pin-angle" label="Toggle POI" class="mobile-poi-toggle"></sl-icon-button>
+</div>
+
+<div class="dropdown-container">
+  <sl-select id="districtSelect" multiple clearable>
+    <sl-icon name="search" slot="prefix"></sl-icon>
+    <sl-option value="Anamulenge.geojson">Anamulenge</sl-option>
+    <sl-option value="Elim.geojson">Elim</sl-option>
+    <sl-option value="Endola.geojson">Endola</sl-option>
+    <sl-option value="Engela.geojson">Engela</sl-option>
+    <sl-option value="Etayi.geojson">Etayi</sl-option>
+    <sl-option value="Ogongo.geojson">Ogongo</sl-option>
+    <sl-option value="Ohangwena.geojson">Ohangwena</sl-option>
+    <sl-option value="Okahao.geojson">Okahao</sl-option>
+    <sl-option value="Okaku.geojson">Okaku</sl-option>
+    <sl-option value="Okalongo.geojson">Okalongo</sl-option>
+    <sl-option value="Okatana.geojson">Okatana</sl-option>
+    <sl-option value="Okatyali.geojson">Okatyali</sl-option>
+    <sl-option value="Ompundja.geojson">Ompundja</sl-option>
+    <sl-option value="Omuntele.geojson">Omuntele</sl-option>
+    <sl-option value="Omuthiyagwiipundi.geojson">Omuthiyagwiipundi</sl-option>
+    <sl-option value="Ondangwa.geojson">Ondangwa</sl-option>
+    <sl-option value="Onesi.geojson">Onesi</sl-option>
+    <sl-option value="Ongenga.geojson">Ongenga</sl-option>
+    <sl-option value="Ongwediva.geojson">Ongwediva</sl-option>
+    <sl-option value="Oshakati_East.geojson">Oshakati East</sl-option>
+    <sl-option value="Oshakati_West.geojson">Oshakati West</sl-option>
+    <sl-option value="Oshikango.geojson">Oshikango</sl-option>
+    <sl-option value="Oshikuku.geojson">Oshikuku</sl-option>
+    <sl-option value="Otamanzi.geojson">Otamanzi</sl-option>
+    <sl-option value="Outapi.geojson">Outapi</sl-option>
+    <sl-option value="Ruacana.geojson">Ruacana</sl-option>
+    <sl-option value="Tsandi.geojson">Tsandi</sl-option>
+    <sl-option value="Uukwiyu.geojson">Uukwiyu</sl-option>
+    <sl-option value="Uuvudhiya.geojson">Uuvudhiya</sl-option>
+  </sl-select>
+</div>
+<sl-icon-button
+  name="info-circle"
+  label="Show info"
+  class="info-toggle"
+></sl-icon-button>
+
+<div class="header">
+  <h1>Flood Risk Map</h1>
+  <h2>Cuvelai-Etosha-Basin (Shana drainage area), Namibia</h2>
+</div>
+<div class="map-container">
+  <div id="map"></div>
+</div>
+
+<div class="transparency-slider">
+  <label for="opacity-slider">Layer Transparency (%)</label>
+  <sl-range id="opacity-slider" min="0" max="100" step="1" value="100" style="width: 200px;"></sl-range>
+</div>
+
+<sl-dialog label="General Information" id="info-dialog">
+  <div class="dialog-content">
+    <h2><strong>Hello and welcome to my Flood Risk Map </strong><strong>😊</strong></h2>
+<p><strong>Purpose of the Map</strong></p>
+<p>This web application aims to support disaster management in the Cuvelai-Etosha-Basin, specifically the Shana-Drainage-Area. The map presents flooded areas in the study area from January to May for the years 2019 to 2025, systematically recorded using remote sensing data.</p>
+<p><strong>Flood Risk Legend:</strong></p>
+<li><img src="data/icons/risklevel_1.png" alt="risklevel_1" style="width: 20px; height: auto;"> The area has been flooded 1 &ndash; 2 times in the analysis period: Significant Risk</li>
+<li><img src="data/icons/risklevel_2.png" alt="risklevel_2" style="width: 20px; height: auto;"> The area has been flooded 3 &ndash; 4 times in the analysis period: High Risk</li>
+<li><img src="data/icons/risklevel_3.png" alt="risklevel_3" style="width: 20px; height: auto;"> The area has been flooded 5 &ndash; 6 times in the analysis period: Very High Risk</li>
+<li><img src="data/icons/risklevel_4.png" alt="risklevel_4" style="width: 20px; height: auto;"> The area has been flooded every time in the analysis period: Extreme Risk</li>
+</ul>
+<p><strong>Point of Interest Legend:</strong></p>
+<li><img src="data/icons/fuel.png" alt="Fuel" style="width: 20px; height: auto;"> The Fuelpump-Icon shows the user the available fuel stations in the area of interest</li>
+<li><img src="data/icons/healthcare.png" alt="Fuel" style="width: 20px; height: auto;"> The Heart-Icon shows the user all hospitals, clinic, doctors and pharmacies in the area of interest</li>
+<li><img src="data/icons/police.png" alt="Fuel" style="width: 20px; height: auto;"> The Police-Badge-Icon shows the user all the available police stations in the area of interest</li>
+<li><img src="data/icons/shelter.png" alt="Fuel" style="width: 20px; height: auto;"> The Housing-Icon shows the user possible shelter opportunities in the area of interest</li>
+</ul>
+<p><strong>Possible Applications:</strong></p>
+<li>Spatial and individual risk assessment</li>
+<li>Identification of risk zones</li>
+<li>Supporting the creation of disaster control plans</li>
+<li>Data basis for Disaster Risk Management (DRM) and Disaster Risk Reduction (DRR)</li>
+<li>General Data basis for decicion making</li>
+</ul>
+<p><strong>Guide for Basic Functions:</strong></p>
+<li><strong>Select Your Constituency</strong>: The search-field is in the center-top part of the map. Here you can search and display one or more areas (multi-select). The Map will automatically zoom to the selected Constituency. By clicking the X on the Constituency you delete your selection.</li>
+<li><strong>Layer Transparency</strong>: At the bottom you will find a transparency slider with which you can set the transparency of the Flood Map.</li>
+<li><strong>Legend</strong>: The two Legends explain the color code of the risk map and the icon code from the POI layer. By clicking on the icons a pop-up will provide you with more information about that Point of Interest.</li>
+<li><strong>Switches</strong>: With the two switch-buttons you can switch Basemaps between OpenStreetMap and satellite imagery and activate and deactivate the Points of Interest layer.</li>
+<li><strong>Scale</strong>: The scale automatically adjusts to your zoom level.</li>
+<li><strong>Information i </strong>: By clicking the i-button in the top right corner you open up this Information Pop-up again.</li>
+<li><strong>Location Tool</strong>: By clicking the black arrow under the i-button you can locate your current position on the map. For this you will need to allow the map to track your location. By clicking this button again you deactivate the locate-function.</li>
+</ul>
+<p><strong>Data Sources</strong></p>
+<li>Sentinel-2 L2A NDWI monthly composites, acquired via Google Earth Engine and processed with ArcGIS Pro.</li>
+<li>Data collection period: January &ndash; May (2019 &ndash; 2025).</li>
+<li>Data retrieved from ESA and processed by Thies Kolbow.</li>
+</ul>
+<p><strong>Sentinel-2 Mission and NDWI</strong></p>
+<li>The Sentinel-2 mission, part of the European Unions Copernicus Programme, consists of twin satellites that capture high-resolution multispectral imagery in spatial resolution of 10 to 60 m that can be used for multiple Earth Observation purposes like land monitoring, vegetation analysis or flood detection.</li>
+<li>The Normalized Difference Water Index (NDWI) is a spectral index calculated from green and near-infrared bands that enhances the presence of water bodies by maximizing reflectance differences between water and land. By highlighting areas with surface water, the NDWI is a valuable tool for flood mapping, enabling the detection and monitoring of inundated.</li>
+</ul>
+<p><strong>Technical Details</strong></p>
+<li><strong>Software:</strong> GoogleEarthEngine, ArcGIS Pro</li>
+<li><strong>Map Projection:</strong> WGS 1984 Web Mercator (EPSG:3857)</li>
+</ul>
+<p><strong>About the Creator</strong><br /> Thies Henrik Kolbow (M.Sc. Resource Analysis and Management)</p>
+<p><strong>Geography student at:</strong><br /> Georg-August-University of G&ouml;ttingen, Germany<br /> Faculty of Earth Sciences and Geography<br /> Geographical Institute<br /> Cartography, GIS and Remote Sensing Department<br /> <a href="https://www.uni-goettingen.de/en/">https://www.uni-goettingen.de/en/</a></p>
+<p><strong>Contact Information:</strong><br /> kolbow.thies@gmail.com<br /> thieshenrik.kolbow@stud.uni-goettingen.de</p>
+<p><strong>Publication Date:</strong><br /> August 15th, 2025</p>
+<p><strong>Disclaimers / Usage Notes</strong></p>
+<p>This web map is for illustration purposes only. The author makes no claim to the accuracy of the data.</p>
+<p>Given the 10m spatial resolution of Sentinel-2, the maximum data accuracy is limited accordingly. Please consider these limitations when using this application for decision-making.</p>
+<p>For questions, please contact the author via the provided email addresses.</p>
+  </div>
+
+  <sl-button slot="footer" variant="primary">Close</sl-button>
+</sl-dialog>
+
+</body>
+</html>
